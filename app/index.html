@@ -339,6 +339,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .rsafe{background:#FFF6E9;border:1px solid #F0D9A8;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:12.5px;color:#8a6a30;line-height:1.5;text-align:left}
 .rtip{background:#FBEFF0;border:1px solid #F0D0D4;border-radius:14px;padding:11px 14px;margin-top:10px;font-size:12.5px;color:#8a4a55;line-height:1.5;text-align:left}
 .rdisc{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.5}
+.fportada{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:4px 0 10px;display:block}
+.tcimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:8px;display:block}
+.secblk{margin:4px 0 18px}
+.secimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
+.sect{font-family:'Playfair Display',serif;font-size:20px;color:var(--rose-deep);margin:12px 0 2px}
+.secsub{font-size:13px;color:var(--muted);margin:0 0 10px;font-style:italic}
+.secnota{font-size:12.5px;color:var(--rose-deep);margin:2px 0 0;text-align:center}
 .galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
 .galeria img{flex:0 0 72%;max-width:260px;border-radius:14px;scroll-snap-align:start;cursor:zoom-in;box-shadow:0 4px 14px rgba(181,114,111,.18)}
 .galeria.grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
@@ -1090,7 +1097,7 @@ const TREATMENTS=[
   posteriores:['Evita maquillaje y calor intenso por unas horas.','Usa protector solar.'],
   contra:['Embarazo o lactancia.','Alergia al pescado/derivados (se revisa en evaluación).','Lesiones o infección en la piel.'],
   galeria:{t:'ADN de salmón',dir:'adn-salmon',n:2}},
- {e:'💉',n:'ADN de salmón inyectable',cat:['rejuvenecimiento','lineas','hidratacion','firmeza'],dur:'45–60 minutos',precio:'$179.990',precios:[{z:'Pack: 2 sesiones de ADN de salmón inyectable + ADN de salmón con Dermapen (mesoterapia) + Limpieza facial profunda + diagnóstico de piel gratis',p:179990,nl:null,promo:true}],eval:true,
+ {e:'💉',n:'ADN de salmón inyectable',cat:['rejuvenecimiento','lineas','hidratacion','firmeza'],dur:'45–60 minutos',precio:'$159.990',precios:[{z:'2 sesiones: 1 ml de ADN de salmón inyectable + 1 ml de ADN de salmón en mesoterapia',p:159990,nl:null,promo:true}],eval:true,portada:'img/portadas/adn-salmon-inyectable.jpg',
   d:'Microinyecciones de PDRN en puntos estratégicos para mejorar progresivamente la calidad de la piel.',
   b:['Bioestimulación','Calidad de piel'],
   quees:'Tratamiento de bioestimulación en el que se aplican pequeñas dosis de polinucleótidos (PDRN) directamente en puntos estratégicos de la piel mediante microinyecciones.',
@@ -1103,19 +1110,23 @@ const TREATMENTS=[
   previos:['Llegar sin maquillaje.','Informar medicamentos, enfermedades, alergias y procedimientos recientes.','Evitar alcohol durante las 24 horas previas.','No suspender medicamentos indicados por un médico sin su autorización.'],
   posteriores:['No tocar, presionar ni masajear la zona, salvo indicación profesional.','Evitar maquillaje durante las primeras 12–24 horas.','Evitar ejercicio intenso, sauna, piscina, calor y alcohol por 24–48 horas.','Evitar exposición solar directa y utilizar protector solar.','Seguir las indicaciones entregadas por la profesional.'],
   contra:['Embarazo o lactancia.','Infección, heridas o inflamación activa en la zona.','Antecedentes de alergia o hipersensibilidad a los componentes del producto.','Enfermedades autoinmunes, alteraciones de coagulación o enfermedades descompensadas, según evaluación.','Uso de anticoagulantes o medicamentos relevantes, que deben informarse previamente.']},
- {e:'🩸',n:'PRP Facial',cat:['rejuvenecimiento','marcas','lineas'],dur:'60 min',precio:'$159.990',precios:[{z:'Plasma rico en plaquetas · 3 sesiones',p:159990,nl:220000}],eval:true,
-  d:'Plasma rico en plaquetas para favorecer la renovación de la piel y mejorar la textura.',
-  b:['Renovación','Textura'],
-  quees:'Tratamiento que utiliza tu propio plasma rico en plaquetas para estimular la renovación natural de la piel.',
-  sirve:'Favorece la mejora de la textura, la luminosidad y la calidad general de la piel.',
-  mejora:['Textura irregular','Marcas superficiales de acné','Piel apagada o cansada'],
-  paraquien:'Para quienes buscan una renovación con tus propios factores; requiere evaluación y análisis previo.',
-  incluye:'Extracción de una pequeña muestra de sangre, procesamiento del plasma y aplicación en la piel.',
-  sesiones:'Suele realizarse en plan de sesiones; se define en evaluación.',
-  recup:'Puede quedar enrojecimiento temporal; los resultados son graduales.',
-  previos:['Hidrátate bien el día previo.','Evita antiinflamatorios si no son indispensables.'],
-  posteriores:['Evita maquillaje, calor intenso y ejercicio vigoroso por unas horas.','Usa protector solar.'],
-  contra:['Embarazo o lactancia.','Alteraciones de la coagulación o ciertos tratamientos médicos.','Infección o lesiones en la zona.'],
+ {e:'🩸',n:'PRP Facial',cat:['rejuvenecimiento','marcas','lineas'],dur:'60 min',precio:'$159.990',precios:[{z:'Plasma rico en plaquetas · 3 sesiones',p:159990,nl:220000}],eval:true,portada:'img/portadas/prp-facial.jpg',
+  d:'Bioestimulación y rejuvenecimiento natural desde el interior de tu piel.',
+  b:['Bioestimulación','Colágeno','Luminosidad'],
+  /* Texto entregado por Jodie (correo 30-nov) */
+  secciones:[
+   {t:'¿Qué es?', x:'El plasma rico en plaquetas es un tratamiento de medicina regenerativa que utiliza los factores de crecimiento presentes en tu propia sangre para favorecer los procesos naturales de regeneración cutánea y estimular la producción de colágeno.'},
+   {t:'Beneficios del tratamiento', l:['Ayuda a suavizar arrugas finas y líneas de expresión superficiales.','Favorece la producción de colágeno.','Contribuye a mejorar la firmeza y elasticidad cutánea.','Ayuda a recuperar la luminosidad natural del rostro.','Favorece la renovación y regeneración de la piel.','Contribuye a mejorar la textura y calidad cutánea.','Ayuda a mejorar la apariencia de los signos iniciales del envejecimiento.']},
+   {t:'¿Para quién está indicado?', x:'Personas que buscan mejorar la calidad de su piel mediante un tratamiento autólogo, especialmente si presentan:'},
+   {t:'', l:['Arrugas finas y signos iniciales de envejecimiento.','Piel apagada o con falta de luminosidad.','Pérdida de firmeza y elasticidad.','Textura cutánea irregular.','Signos de fotoenvejecimiento.']},
+   {t:'¿Cómo se realiza?', x:'Se extrae una pequeña muestra de sangre de la propia paciente, la cual se procesa mediante centrifugación para obtener el plasma rico en plaquetas, que posteriormente se aplica en la zona a tratar.'},
+   {t:'Sesiones recomendadas', x:'Se recomienda un protocolo inicial de 3 sesiones, sujeto a evaluación profesional y a las necesidades individuales de cada piel.'},
+   {t:'Tiempo de recuperación', x:'Puede presentarse enrojecimiento, sensibilidad, inflamación leve o pequeños hematomas temporales. Los resultados son progresivos y varían según cada paciente.'},
+   {t:'Cuidados previos', l:['Mantener una adecuada hidratación.','Informar sobre medicamentos y antecedentes de salud.','No suspender medicamentos prescritos sin indicación médica.']},
+   {t:'Cuidados posteriores', l:['Evitar maquillaje durante las primeras 24 horas.','Evitar la exposición solar directa, el calor intenso y el ejercicio vigoroso durante las primeras 24 a 48 horas.','Utilizar protector solar.','Seguir las indicaciones entregadas por la profesional.']},
+   {t:'Contraindicaciones principales', cls:'contra', l:['Embarazo y lactancia, como precaución en procedimientos estéticos electivos.','Alteraciones plaquetarias o de la coagulación.','Infecciones activas o lesiones en la zona a tratar.','Determinadas condiciones médicas que requieren evaluación previa.']},
+   {t:'', x:'<i>Descubre el potencial regenerativo de tu propia piel con Patagonia Glow.</i>'}
+  ],
   galeria:{t:'PRP Facial',dir:'prp-facial',n:1}},
  {e:'📡',n:'Radiofrecuencia',cat:['rejuvenecimiento','firmeza'],dur:'45 min',precio:'',eval:false,
   d:'Trabaja firmeza, elasticidad y flacidez leve. Resultados graduales y variables.',
@@ -1130,7 +1141,7 @@ const TREATMENTS=[
   previos:['Retira joyas de la zona.','Llega sin maquillaje si es posible.'],
   posteriores:['Hidrata la piel y usa protector solar.'],
   contra:['Embarazo.','Marcapasos u otros dispositivos electrónicos.','Implantes metálicos en la zona (se revisa en evaluación).']},
- {e:'💧',n:'Ácido Hialurónico',cat:['armonizacion','hidratacion','lineas'],dur:'45 min',precio:'$199.990',precios:[{z:'Aumento de labios',p:199990,nl:240000}],eval:true,
+ {e:'💧',n:'Aumento y perfilado de labios',cat:['armonizacion','hidratacion','lineas'],dur:'45 min',precio:'$199.990',precios:[{z:'Aumento y perfilado de labios',p:199990,nl:230000},{z:'Rinolips (nariz + labios)',p:359990,nl:470000}],eval:true,
   d:'Armonización e hidratación profunda del rostro, cuidando la naturalidad.',
   b:['Hidratación','Armonía'],
   quees:'Procedimiento de armonización con ácido hialurónico para hidratar en profundidad o realzar rasgos de forma natural.',
@@ -1146,7 +1157,7 @@ const TREATMENTS=[
   galeria:{t:'Aumento y perfilado de labios',n:15}},
  /* Fichas nuevas (correos de Jodie del 10-nov, solo fotos). Textos de Kepler con lenguaje
     seguro; Jodie debe revisar los campos clínicos. Duración rino: 12 a 18 meses (Cristian, 11-nov). */
- {e:'💎',n:'Rinomodelación',cat:['armonizacion'],dur:'45 min',precio:'$199.990',precios:[{z:'Rinomodelación',p:199990,nl:250000}],eval:true,
+ {e:'💎',n:'Rinomodelación',cat:['armonizacion'],dur:'45 min',precio:'$199.990',precios:[{z:'Rinomodelación',p:199990,nl:240000},{z:'Rinolips (nariz + labios)',p:359990,nl:470000}],eval:true,
   d:'Ácido hialurónico de alta gama para armonizar el perfil de la nariz, sin cirugía.',
   b:['Perfil más armónico','Sin cirugía'],
   quees:'Procedimiento con ácido hialurónico de alta gama que ayuda a mejorar visualmente el perfil de la nariz, por ejemplo suavizando la apariencia del dorso o proyectando la punta, sin cirugía.',
@@ -1160,7 +1171,7 @@ const TREATMENTS=[
   posteriores:['No presiones ni masajees la zona por 24–48 h.','Evita calor intenso y ejercicio por 24–48 h.','Sigue las indicaciones entregadas.'],
   contra:['Embarazo o lactancia.','Infección activa en la zona.','Cirugías o rellenos previos en la nariz (se revisa en evaluación).','Alergias o alteraciones de coagulación.'],
   galeria:{t:'Rinomodelación',dir:'rinomodelacion',n:10}},
- {e:'💠',n:'Armonización facial: mentón y mandíbula',cat:['armonizacion'],dur:'45 min',precio:'$189.990',precios:[{z:'Aumento de mentón · 1,1 ml',p:189990,nl:239990},{z:'Mentón + perfilado mandibular · 3,3 ml',p:389990,nl:480000}],eval:true,
+ {e:'💠',n:'Proyección de mentón y perfilado mandibular',cat:['armonizacion'],dur:'45 min',precio:'$199.990',precios:[{z:'Proyección de mentón',p:199990,nl:240000},{z:'Perfilado mandibular',p:359990,nl:450000}],eval:true,
   d:'Ácido hialurónico para proyectar el mentón y perfilar la mandíbula, con resultados naturales.',
   b:['Proyección de mentón','Contorno definido'],
   quees:'Procedimiento con ácido hialurónico de alta gama que ayuda a proyectar el mentón y definir el contorno mandibular, buscando un perfil más equilibrado y natural.',
@@ -1174,7 +1185,7 @@ const TREATMENTS=[
   posteriores:['No presiones ni masajees la zona por 24–48 h.','Evita calor intenso y ejercicio por 24–48 h.','Sigue las indicaciones entregadas.'],
   contra:['Embarazo o lactancia.','Infección activa en la zona.','Alergias o alteraciones de coagulación.'],
   galeria:{t:'Mentón y perfilado mandibular',dir:'armonizacion',n:8}},
- {e:'✨',n:'Toxina Botulínica',cat:['lineas','rejuvenecimiento'],dur:'30 min',precio:'$89.990',precios:[{z:'Entrecejo + patas de gallo o foxy eyes',p:169990,nl:210000},{z:'Patas de gallo',p:99990,nl:120000},{z:'Foxy eyes',p:89990,nl:110000},{z:'Frente',p:109990,nl:150000}],eval:true,
+ {e:'✨',n:'Toxina Botulínica',cat:['lineas','rejuvenecimiento'],dur:'30 min',precio:'$89.990',precios:[{z:'Baby botox: entrecejo + patas de gallo o foxy eyes',p:159990,nl:null,promo:true},{z:'Patas de gallo',p:99990,nl:120000},{z:'Foxy eyes',p:89990,nl:110000},{z:'Frente',p:109990,nl:150000},{z:'Entrecejo',p:109990,nl:150000}],eval:true,
   d:'Ayuda a suavizar las líneas de expresión de forma natural.',
   b:['Líneas suaves'],
   quees:'Procedimiento médico-estético que atenúa la apariencia de las líneas de expresión de forma temporal y natural.',
@@ -1268,11 +1279,24 @@ const TREATMENTS=[
    {t:'Aviso importante', alerta:true, x:'Este servicio no está destinado a diagnosticar ni tratar depresión, ansiedad, anemia sin diagnóstico, fatiga crónica, enfermedades neurológicas u otras patologías. Si existe cansancio persistente, se recomienda evaluación médica para investigar su causa.'}
   ]}
 ];
+/* Secciones del catálogo con imagen de portada (correos de Jodie, 30-nov) */
+const SECCIONES=[
+ {t:'Armonización facial con ácido hialurónico', sub:'Realzamos tus facciones respetando tu belleza natural.', img:'img/portadas/armonizacion-facial.jpg',
+  items:['Aumento y perfilado de labios','Rinomodelación','Proyección de mentón y perfilado mandibular'], nota:'Rinolips (nariz + labios): $359.990 · valor normal $470.000'},
+ {t:'Rejuvenecimiento facial', sub:'Cuida tu piel y suaviza los signos del paso del tiempo.', img:'img/portadas/rejuvenecimiento-facial.jpg', items:['Toxina Botulínica']}
+];
+function secIdx(sec){ return sec.items.map(function(n){ return TREATMENTS.findIndex(function(t){ return t.n===n; }); }).filter(function(i){ return i>=0; }); }
+function enSeccion(i){ return SECCIONES.some(function(sec){ return secIdx(sec).indexOf(i)>=0; }); }
+function fportada(t){ return t.portada ? '<img class="fportada" src="'+t.portada+'" alt="'+t.n+'">' : ''; }
+function tcard(t,i){ return '<div class="tcard" onclick="openDetail('+i+')">'+(t.portada?'<img class="tcimg" src="'+t.portada+'" alt="" loading="lazy">':'')+'<h5>'+t.e+' '+t.n+'</h5><p>'+t.d+'</p></div>'; }
 function trow(t,i,mode){ return '<div class="srow" onclick="'+(mode==='sel'?'selService('+i+')':'openDetail('+i+')')+'"><div class="circ" style="font-size:24px">'+t.e+'</div><div class="nm"><b>'+t.n+'</b><small>'+t.dur+'</small></div>'+(mode==='sel'?'<span class="badge">✓ Elegido</span><span class="info">ⓘ</span>':'<span class="chev">›</span>')+'</div>'; }
 function renderTreatments(){
   var h=document.getElementById('svcHome'); if(h) h.innerHTML=TREATMENTS.slice(0,6).map(function(t,i){return trow(t,i,'view');}).join('');
   var a=document.getElementById('svcAgenda'); if(a) a.innerHTML='<div id="selSum"></div>'+TREATMENTS.map(function(t,i){return trow(t,i,'sel');}).join('');
-  var c=document.getElementById('catList'); if(c) c.innerHTML=TREATMENTS.map(function(t,i){return '<div class="tcard" onclick="openDetail('+i+')"><h5>'+t.e+' '+t.n+'</h5><p>'+t.d+'</p></div>';}).join('');
+  var c=document.getElementById('catList'); if(c) c.innerHTML=SECCIONES.map(function(sec){
+      return '<div class="secblk"><img class="secimg" src="'+sec.img+'" alt="'+sec.t+'" loading="lazy"><h4 class="sect">'+sec.t+'</h4><p class="secsub">'+sec.sub+'</p>'
+        +secIdx(sec).map(function(i){ return tcard(TREATMENTS[i],i); }).join('')+(sec.nota?'<p class="secnota">'+sec.nota+'</p>':'')+'</div>'; }).join('')
+    +'<h4 class="sect">Más tratamientos</h4>'+TREATMENTS.map(function(t,i){ return enSeccion(i)?'':tcard(t,i); }).join('');
 }
 renderTreatments();
 
@@ -1307,11 +1331,11 @@ function openMejorar(k){
 }
 window.openMejorar=openMejorar;
 
-function fsec(lbl,txt){ return txt?('<div class="lbl2">'+lbl+'</div><div class="dtext">'+txt+'</div>'):''; }
+function fsec(lbl,txt){ return txt?((lbl?'<div class="lbl2">'+lbl+'</div>':'')+'<div class="dtext">'+txt+'</div>'):''; }
 /* Fichas con secciones propias (sueroterapias, correo de Jodie del 14-sep):
    {t:'Título', x:'texto'} · {t, l:[lista], cls:'contra'} · {t, x, alerta:true} */
 function fseccion(s){ if(s.l) return flist(s.t, s.l, s.cls); if(s.alerta) return '<div class="lbl2">'+s.t+'</div><div class="dp-alerta">'+s.x+'</div>'; return fsec(s.t, s.x); }
-function flist(lbl,arr,cls){ if(!arr||!arr.length)return ''; return '<div class="lbl2">'+lbl+'</div><div class="flist '+(cls||'')+'">'+arr.map(function(x){return '<div class="fli"><i>•</i><span>'+x+'</span></div>';}).join('')+'</div>'; }
+function flist(lbl,arr,cls){ if(!arr||!arr.length)return ''; return (lbl?'<div class="lbl2">'+lbl+'</div>':'')+'<div class="flist '+(cls||'')+'">'+arr.map(function(x){return '<div class="fli"><i>•</i><span>'+x+'</span></div>';}).join('')+'</div>'; }
 /* ===== PLANTILLA DERMAPEN (punto 7 del correo de Jodie, 29-ago) =====
    Editable: cambiar textos aqui cambia TODAS las fichas con plantilla:'dermapen'.
    Cada paso y cada item tiene un id; un tratamiento puede apagarlos con
@@ -1362,7 +1386,7 @@ function openDermapen(i){
   var precio = t.precio ? ('Desde '+t.precio) : 'A confirmar en tu evaluación';
   var nombreWa = t.n.replace(/'/g,'');
   var html='<button class="favbtn" onclick="toggleFav('+i+',this)">'+(FAVS.has(i)?'❤️':'🤍')+'</button>'
-   +'<div class="demoji">'+t.e+'</div><h4>'+t.n+'</h4><div class="dur">⏱ '+t.dur+'</div>'
+   +fportada(t)+'<div class="demoji">'+t.e+'</div><h4>'+t.n+'</h4><div class="dur">⏱ '+t.dur+'</div>'
    +'<div class="fmeta"><div class="fmi"><small>Duración</small><b>'+t.dur+'</b></div><div class="fmi"><small>Precio desde</small><b>'+precio+'</b></div></div>'
    +(t.eval ? '<div class="fbadge">🩺 Requiere evaluación previa</div>' : '')+fprecios(t)
    /* --- vista principal --- */
@@ -1407,7 +1431,7 @@ function openDetail(i){ if(TREATMENTS[i] && TREATMENTS[i].plantilla==='dermapen'
      +'<div class="fmi"><small>Precio desde</small><b>'+precio+'</b></div></div>';
   var evalBadge = t.eval ? '<div class="fbadge">🩺 Requiere evaluación previa</div>' : '';
   b.innerHTML='<button class="favbtn" onclick="toggleFav('+i+',this)">'+(FAVS.has(i)?'❤️':'🤍')+'</button>'
-   +'<div class="demoji">'+t.e+'</div><h4>'+t.n+'</h4><div class="dur">⏱ '+t.dur+'</div>'
+   +fportada(t)+'<div class="demoji">'+t.e+'</div><h4>'+t.n+'</h4><div class="dur">⏱ '+t.dur+'</div>'
    +meta+evalBadge+fprecios(t)+fgaleria(t)
    +(t.secciones ? t.secciones.map(fseccion).join('') : (
     fsec('Qué es', t.quees)
