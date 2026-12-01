@@ -1227,7 +1227,7 @@ const TREATMENTS=[
    {t:'', x:'<i>Descubre el potencial regenerativo de tu propia piel con Patagonia Glow.</i>'}
   ],
   galeria:{t:'PRP Facial',dir:'prp-facial',n:1}},
- {e:'📡',n:'Radiofrecuencia',cat:['rejuvenecimiento','firmeza'],dur:'45 min',precio:'',eval:false,
+ {e:'📡',n:'Radiofrecuencia y drenaje linfático',cat:['rejuvenecimiento','firmeza'],dur:'45 min',precio:'',eval:false,portada:'img/portadas/radiofrecuencia-drenaje.jpg',
   d:'Trabaja firmeza, elasticidad y flacidez leve. Resultados graduales y variables.',
   b:['Firmeza','Reafirma'],
   quees:'Tratamiento que aplica calor controlado para favorecer la firmeza y la elasticidad de la piel.',
@@ -1724,9 +1724,9 @@ function renderResult(){
    poros:{ti:TI('Limpieza Facial Profunda'),d:'Trabaja poros y grasa con una limpieza profunda de la piel.',needle:false,alt:'Según tu evaluación, se puede complementar con otros tratamientos.'},
    textura:{ti:TI('PRP Facial'),d:'Ayuda a mejorar la textura y las marcas superficiales de acné.',needle:true,alt:'También: ADN de salmón, según evaluación.'},
    lineas:{ti:TI('ADN de salmón con Dermapen'),d:'Apoya la hidratación, la elasticidad y las líneas finas de forma gradual.',needle:true,alt:'Complemento: radiofrecuencia para firmeza.'},
-   firmeza:{ti:TI('Radiofrecuencia'),d:'Trabaja firmeza y flacidez leve; resultados graduales y variables.',needle:false,alt:'También: ADN de salmón o PRP, según evaluación.'}
+   firmeza:{ti:TI('Radiofrecuencia y drenaje linfático'),d:'Trabaja firmeza y flacidez leve; resultados graduales y variables.',needle:false,alt:'También: ADN de salmón o PRP, según evaluación.'}
   };
-  var NEEDLEFREE={luminosidad:TI('Pink Glow'),hidratacion:TI('Pink Glow'),manchas:TI('Pink Glow'),poros:TI('Limpieza Facial Profunda'),textura:TI('Radiofrecuencia'),lineas:TI('Radiofrecuencia'),firmeza:TI('Radiofrecuencia')};
+  var NEEDLEFREE={luminosidad:TI('Pink Glow'),hidratacion:TI('Pink Glow'),manchas:TI('Pink Glow'),poros:TI('Limpieza Facial Profunda'),textura:TI('Radiofrecuencia y drenaje linfático'),lineas:TI('Radiofrecuencia y drenaje linfático'),firmeza:TI('Radiofrecuencia y drenaje linfático')};
   var base=MAP[a.meta]||MAP.hidratacion, safe='';
   if(a.alerta==='si'){ safe='Como indicaste acné activo, heridas, herpes, irritación o infección, <b>lo primero es una evaluación presencial</b>. Por tu seguridad no aplicamos microagujas ni alta frecuencia sobre piel con lesiones o infección.'; }
   else if(a.medica==='si'){ safe='Por embarazo, lactancia o un tratamiento médico, <b>necesitamos una evaluación previa</b> antes de recomendarte un procedimiento.'; }
