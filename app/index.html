@@ -1283,7 +1283,8 @@ const TREATMENTS=[
 const SECCIONES=[
  {t:'Armonización facial con ácido hialurónico', sub:'Realzamos tus facciones respetando tu belleza natural.', img:'img/portadas/armonizacion-facial.jpg',
   items:['Aumento y perfilado de labios','Rinomodelación','Proyección de mentón y perfilado mandibular'], nota:'Rinolips (nariz + labios): $359.990 · valor normal $470.000'},
- {t:'Rejuvenecimiento facial', sub:'Cuida tu piel y suaviza los signos del paso del tiempo.', img:'img/portadas/rejuvenecimiento-facial.jpg', items:['Toxina Botulínica']}
+ {t:'Rejuvenecimiento facial', sub:'Cuida tu piel y suaviza los signos del paso del tiempo.', img:'img/portadas/rejuvenecimiento-facial.jpg', items:['Toxina Botulínica']},
+ {t:'Sueroterapias', sub:'', img:'img/portadas/sueroterapias.jpg', items:['Sueroterapia','Sueroterapia con vitamina C','Sueroterapia con complejo B (B1, B3, B6, B7 y B12)']}
 ];
 function secIdx(sec){ return sec.items.map(function(n){ return TREATMENTS.findIndex(function(t){ return t.n===n; }); }).filter(function(i){ return i>=0; }); }
 function enSeccion(i){ return SECCIONES.some(function(sec){ return secIdx(sec).indexOf(i)>=0; }); }
@@ -1294,7 +1295,7 @@ function renderTreatments(){
   var h=document.getElementById('svcHome'); if(h) h.innerHTML=TREATMENTS.slice(0,6).map(function(t,i){return trow(t,i,'view');}).join('');
   var a=document.getElementById('svcAgenda'); if(a) a.innerHTML='<div id="selSum"></div>'+TREATMENTS.map(function(t,i){return trow(t,i,'sel');}).join('');
   var c=document.getElementById('catList'); if(c) c.innerHTML=SECCIONES.map(function(sec){
-      return '<div class="secblk"><img class="secimg" src="'+sec.img+'" alt="'+sec.t+'" loading="lazy"><h4 class="sect">'+sec.t+'</h4><p class="secsub">'+sec.sub+'</p>'
+      return '<div class="secblk"><img class="secimg" src="'+sec.img+'" alt="'+sec.t+'" loading="lazy"><h4 class="sect">'+sec.t+'</h4>'+(sec.sub?'<p class="secsub">'+sec.sub+'</p>':'')
         +secIdx(sec).map(function(i){ return tcard(TREATMENTS[i],i); }).join('')+(sec.nota?'<p class="secnota">'+sec.nota+'</p>':'')+'</div>'; }).join('')
     +'<h4 class="sect">Más tratamientos</h4>'+TREATMENTS.map(function(t,i){ return enSeccion(i)?'':tcard(t,i); }).join('');
 }
